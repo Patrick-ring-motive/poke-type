@@ -1,3 +1,19 @@
+import { configuredTypes } from './types.js';
+
+export function typeOptions(images = []) {
+  return [...new Set([...configuredTypes, ...images.map(image => image.type)])].sort();
+}
+
+export function imagesFromTree(tree) {
+  return tree.filter(entry => entry.type === 'blob').flatMap(({ path }) => {
+    const match = path.match(/^gen1\/([^/]+)\/(.+)\/\2\.(png|jpe?g|webp|gif|avif|bmp|svg)$/i)
+      || path.match(/^gen1\/([^/]+)\/([^/]+)\/[^/]+\.(png|jpe?g|webp|gif|avif|bmp|svg)$/i);
+    if (!match) return [];
+    const [, slug, type] = match;
+    return [{ slug, type, name: nameOf(slug), url: path.split('/').map(encodeURIComponent).join('/') }];
+  }).sort((a, b) => a.name.localeCompare(b.name) || a.type.localeCompare(b.type));
+}
+
 // Stages contain only Generation I species; Eevee's final stage is branched.
 export const families = [
   [['bulbasaur'], ['ivysaur'], ['venusaur']],
