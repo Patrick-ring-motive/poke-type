@@ -23,8 +23,9 @@ export const configuredTypes = [
   "colorless",
   "rainbow",
   "glitch",
-  "holy/light",
-  "blood/heart",
-  "fossil/skeleton",
-  "autumn"
+  "holy-light",
+  "blood-heart",
+  "fossil-skeleton",
+  "autumn",
+  "demon"
 ];
