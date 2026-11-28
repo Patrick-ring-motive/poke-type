@@ -52,9 +52,10 @@
 </head>
 <body>
   <main>
-    <div class="eyebrow">Generation 01 · Alternate forms</div>
+    <div class="eyebrow">Expanded roster · Alternate forms</div>
     <h1>Pokémon Type Lab</h1>
-    <p class="intro">The original 151, reimagined as pure types. Browse generated artwork, explore a new type, and open any image at its original size.</p>
+    <p class="intro">Pokémon species, variants, forms, and custom entries, reimagined as pure types. Browse generated artwork, explore a new type, and open any image at its original size.</p>
+    <p class="intro">Stages group species-level evolution depth. Alternatives include branches and forms, not successive evolutions. These chains do not describe exact form-specific evolution eligibility: regular Farfetch’d does not evolve into Sirfetch’d.</p>
     <section class="toolbar" aria-label="Gallery filters">
       <label class="search">Find a Pokémon<input id="search" type="search" placeholder="Try Bulbasaur…" autocomplete="off"></label>
       <label>Type<select id="type"><option value="">All types</option></select></label>
@@ -136,9 +137,8 @@
           const stage = document.createElement('div');
           stage.className = 'stage';
           const label = document.createElement('h3');
-          label.textContent = family.stages.length === 1 ? 'Single stage'
-            : index === 0 ? 'Base form'
-            : members.length > 1 ? 'Evolution alternatives (each evolves from Eevee)' : `Evolution ${index}`;
+          const depth = family.stages.length === 1 ? 'Single stage' : `Species stage ${index + 1}`;
+          label.textContent = members.length > 1 ? `${depth} · Species/form alternatives` : depth;
           stage.append(label);
           for (const member of members) {
             const slot = document.createElement('div');
