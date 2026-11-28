@@ -21,7 +21,15 @@
     button:hover, .link:hover { border-color: #a9f275; }
     :focus-visible { outline: 3px solid #a9f275; outline-offset: 3px; }
     #status { color: #a8b4cb; min-height: 24px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; margin-top: 24px; }
+    .grid { display: grid; gap: 28px; margin-top: 24px; }
+    .family { border: 1px solid #33415b; border-radius: 16px; padding: 20px; }
+    .family h2 { margin: 0 0 20px; font-size: 1.2rem; }
+    .stages { display: grid; grid-template-columns: repeat(var(--stages), minmax(0, 1fr)); gap: 22px; }
+    .stage, .member { display: grid; gap: 12px; align-content: start; min-width: 0; }
+    .stage h3 { font-size: .85rem; color: #b8c3d8; margin: 0; }
+    .missing { display: grid; place-content: center; aspect-ratio: 1; padding: 18px; text-align: center; color: #a8b4cb; background: #101725; border: 1px dashed #46516a; border-radius: 10px; }
+    .member .card { width: 100%; }
+    @media (max-width: 700px) { .stages { grid-template-columns: 1fr; } }
     .card { padding: 0; overflow: hidden; text-align: left; background: #151e30; transition: transform .15s; }
     .card:hover { transform: translateY(-3px); }
     .card img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #101725; }
@@ -65,11 +73,10 @@
     <a id="original" class="link" target="_blank" rel="noopener">Open original image</a>
   </dialog>
   <script type="module">
+    import { groupImages, nameOf, title } from './gallery.js';
     const repository = 'Patrick-ring-motive/poke-type';
     const branch = 'main';
     const $ = id => document.getElementById(id);
-    const title = value => value.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
-    const names = { 'nidoran-f': 'Nidoran ♀', 'nidoran-m': 'Nidoran ♂', 'mr-mime': 'Mr. Mime', farfetchd: "Farfetch’d" };
     let images = [];
     let matching = [];
     let visible = 60;
@@ -82,12 +89,14 @@
       $('preview').showModal();
     }
 
-    function render() {
-      const query = $('search').value.trim().toLowerCase();
-      matching = images.filter(image => (! $('type').value || image.type === $('type').value)
-        && `${image.name} ${image.slug}`.toLowerCase().includes(query));
-      $('gallery').replaceChildren();
-      for (const image of matching.slice(0, visible)) {
+    function missing(name, type, message = 'Not generated yet') {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'missing';
+      placeholder.textContent = `${name} · Pure ${title(type)} — ${message}`;
+      return placeholder;
+    }
+
+    function imageCard(image) {
         const card = document.createElement('button');
         card.className = 'card';
         card.type = 'button';
@@ -108,10 +117,43 @@
         caption.append(name, badge);
         card.append(picture, caption);
         card.onclick = () => showPreview(image);
-        $('gallery').append(card);
+        picture.onerror = () => card.replaceWith(missing(image.name, image.type, 'Image unavailable'));
+        return card;
+    }
+
+    function render() {
+      matching = groupImages(images, $('search').value, $('type').value);
+      $('gallery').replaceChildren();
+      for (const family of matching.slice(0, visible)) {
+        const section = document.createElement('section');
+        section.className = 'family';
+        const heading = document.createElement('h2');
+        heading.textContent = `${nameOf(family.root)} family · Pure ${title(family.type)}`;
+        const stages = document.createElement('div');
+        stages.className = 'stages';
+        stages.style.setProperty('--stages', family.stages.length);
+        family.stages.forEach((members, index) => {
+          const stage = document.createElement('div');
+          stage.className = 'stage';
+          const label = document.createElement('h3');
+          label.textContent = family.stages.length === 1 ? 'Single stage'
+            : index === 0 ? 'Base form'
+            : members.length > 1 ? 'Evolution alternatives (each evolves from Eevee)' : `Evolution ${index}`;
+          stage.append(label);
+          for (const member of members) {
+            const slot = document.createElement('div');
+            slot.className = 'member';
+            slot.append(...(member.images.length ? member.images.map(imageCard) : [missing(member.name, family.type)]));
+            stage.append(slot);
+          }
+          stages.append(stage);
+        });
+        section.append(heading, stages);
+        $('gallery').append(section);
       }
+      const count = matching.flatMap(family => family.stages.flat()).reduce((sum, member) => sum + member.images.length, 0);
       $('status').textContent = matching.length
-        ? `${matching.length} of ${images.length} images · ${new Set(matching.map(image => image.slug)).size} Pokémon`
+        ? `${matching.length} family/type groups · ${count} of ${images.length} images · Showing ${matching.slice(0, visible).length} groups`
         : images.length ? 'No matching images. Try another Pokémon or type.' : 'No images uploaded yet.';
       $('more').hidden = matching.length <= visible;
     }
@@ -127,7 +169,7 @@
           && /^gen1\/[^/]+\/[^/]+\/[^/]+\.(png|jpe?g|webp|gif|avif|bmp|svg)$/i.test(entry.path))
           .map(entry => {
             const [, slug, type] = entry.path.split('/');
-            return { slug, type, name: names[slug] || title(slug), url: entry.path.split('/').map(encodeURIComponent).join('/') };
+            return { slug, type, name: nameOf(slug), url: entry.path.split('/').map(encodeURIComponent).join('/') };
           }).sort((a, b) => a.name.localeCompare(b.name) || a.type.localeCompare(b.type));
         const selected = $('type').value;
         $('type').replaceChildren(new Option('All types', ''));
