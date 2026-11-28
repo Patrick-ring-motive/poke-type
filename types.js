@@ -27,5 +27,7 @@ export const configuredTypes = [
   "blood-heart",
   "fossil-skeleton",
   "autumn",
-  "demon"
+  "demon",
+  "wind",
+  "wood"
 ];
