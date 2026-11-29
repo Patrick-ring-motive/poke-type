@@ -18,7 +18,7 @@ export const configuredTypes = [
   "dark",
   "steel",
   "fairy",
-  "???",
+  "???-cyan",
   "stellar",
   "colorless",
   "rainbow",
