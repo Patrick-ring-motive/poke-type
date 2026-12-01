@@ -1,55 +1,281 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Pokémon Type Lab</title>
   <style>
-    :root { font-family: system-ui, sans-serif; color: #edf1ff; background: #0b101c; accent-color: #a9f275; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    main { max-width: 1400px; margin: auto; padding: 48px 24px; }
-    .eyebrow { color: #a9f275; text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; font-weight: 700; }
-    h1 { margin: 10px 0; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -.06em; }
-    .intro { color: #a8b4cb; line-height: 1.6; max-width: 650px; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 16px; margin: 32px 0 20px; align-items: end; }
-    label { display: grid; gap: 8px; font-size: .8rem; color: #b8c3d8; }
-    .search { flex: 1; min-width: 180px; }
-    input, select, button, .link { font: inherit; color: inherit; border-radius: 10px; border: 1px solid #33415b; background: #151e30; padding: 12px 16px; }
-    button, .link { cursor: pointer; }
-    button:hover, .link:hover { border-color: #a9f275; }
-    :focus-visible { outline: 3px solid #a9f275; outline-offset: 3px; }
-    #status { color: #a8b4cb; min-height: 24px; }
-    .grid { display: grid; gap: 28px; margin-top: 24px; }
-    .family { border: 1px solid #33415b; border-radius: 16px; padding: 20px; }
-    .family h2 { margin: 0 0 20px; font-size: 1.2rem; }
-    .stages { display: grid; grid-template-columns: repeat(var(--stages), minmax(0, 1fr)); gap: 22px; }
-    .stage, .member { display: grid; gap: 12px; align-content: start; min-width: 0; }
-    .stage h3 { font-size: .85rem; color: #b8c3d8; margin: 0; }
-    .missing { display: grid; place-content: center; aspect-ratio: 1; padding: 18px; text-align: center; color: #a8b4cb; background: #101725; border: 1px dashed #46516a; border-radius: 10px; }
-    .member .card { width: 100%; }
-    @media (max-width: 700px) { .stages { grid-template-columns: 1fr; } }
-    .card { padding: 0; overflow: hidden; text-align: left; background: #151e30; transition: transform .15s; }
-    .card:hover { transform: translateY(-3px); }
-    .card img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #101725; }
-    .caption { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 18px; }
-    .name { font-weight: 650; }
-    .badge { border: 1px solid #46516a; padding: 5px 9px; border-radius: 20px; font-size: .75rem; color: #c2d1ec; }
-    #more { display: block; margin: 30px auto; }
-    [hidden] { display: none !important; }
-    footer { color: #8290aa; font-size: .8rem; margin-top: 48px; line-height: 1.6; }
-    a { color: #a9f275; }
-    dialog { background: #101725; color: #edf1ff; border: 1px solid #46516a; border-radius: 16px; padding: 20px; width: min(960px, 95vw); max-height: 95vh; }
-    dialog::backdrop { background: #000b; }
-    dialog header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    dialog h2 { font-size: 1.15rem; }
-    dialog img { display: block; max-width: 100%; max-height: 65vh; margin: 20px auto; object-fit: contain; }
-    dialog .link { display: inline-block; text-decoration: none; }
-    @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
-    @media (max-width: 520px) { main { padding: 30px 16px; } .grid { grid-template-columns: 1fr; } }
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #edf1ff;
+      background: #0b101c;
+      accent-color: #a9f275;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    main {
+      max-width: 1400px;
+      margin: auto;
+      padding: 48px 24px;
+    }
+
+    .eyebrow {
+      color: #a9f275;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 10px 0;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: -.06em;
+    }
+
+    .intro {
+      color: #a8b4cb;
+      line-height: 1.6;
+      max-width: 650px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 32px 0 20px;
+      align-items: end;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      font-size: .8rem;
+      color: #b8c3d8;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    input,
+    select,
+    button,
+    .link {
+      font: inherit;
+      color: inherit;
+      border-radius: 10px;
+      border: 1px solid #33415b;
+      background: #151e30;
+      padding: 12px 16px;
+    }
+
+    button,
+    .link {
+      cursor: pointer;
+    }
+
+    button:hover,
+    .link:hover {
+      border-color: #a9f275;
+    }
+
+    :focus-visible {
+      outline: 3px solid #a9f275;
+      outline-offset: 3px;
+    }
+
+    #status {
+      color: #a8b4cb;
+      min-height: 24px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .family {
+      border: 1px solid #33415b;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .family h2 {
+      margin: 0 0 20px;
+      font-size: 1.2rem;
+    }
+
+    .stages {
+      display: grid;
+      grid-template-columns: repeat(var(--stages), minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .stage,
+    .member {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .stage h3 {
+      font-size: .85rem;
+      color: #b8c3d8;
+      margin: 0;
+    }
+
+    .missing {
+      display: grid;
+      place-content: center;
+      aspect-ratio: 1;
+      padding: 18px;
+      text-align: center;
+      color: #a8b4cb;
+      background: #101725;
+      border: 1px dashed #46516a;
+      border-radius: 10px;
+    }
+
+    .member .card {
+      width: 100%;
+    }
+
+    @media (max-width: 700px) {
+      .stages {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+      background: #151e30;
+      transition: transform .15s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: #101725;
+    }
+
+    .caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .name {
+      font-weight: 650;
+    }
+
+    .badge {
+      border: 1px solid #46516a;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: .75rem;
+      color: #c2d1ec;
+    }
+
+    #more {
+      display: block;
+      margin: 30px auto;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    footer {
+      color: #8290aa;
+      font-size: .8rem;
+      margin-top: 48px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #a9f275;
+    }
+
+    dialog {
+      background: #101725;
+      color: #edf1ff;
+      border: 1px solid #46516a;
+      border-radius: 16px;
+      padding: 20px;
+      width: min(960px, 95vw);
+      max-height: 95vh;
+    }
+
+    dialog::backdrop {
+      background: #000b;
+    }
+
+    dialog header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    dialog h2 {
+      font-size: 1.15rem;
+    }
+
+    dialog img {
+      display: block;
+      max-width: 100%;
+      max-height: 65vh;
+      margin: 20px auto;
+      object-fit: contain;
+    }
+
+    dialog .link {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      main {
+        padding: 30px 16px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 </head>
+
 <body>
   <main>
     <div class="eyebrow">Expanded roster · Alternate forms</div>
@@ -58,7 +284,9 @@
     <p class="intro">Stages group species-level evolution depth. Alternatives include branches and forms, not successive evolutions. These chains do not describe exact form-specific evolution eligibility: regular Farfetch’d does not evolve into Sirfetch’d.</p>
     <section class="toolbar" aria-label="Gallery filters">
       <label class="search">Find a Pokémon<input id="search" type="search" placeholder="Try Bulbasaur…" autocomplete="off"></label>
-      <label>Type<select id="type"><option value="">All types</option></select></label>
+      <label>Type<select id="type">
+          <option value="">All types</option>
+        </select></label>
       <button id="refresh" type="button">Refresh images</button>
     </section>
     <p id="status" role="status" aria-live="polite">Loading images…</p>
@@ -69,12 +297,20 @@
     </footer>
   </main>
   <dialog id="preview" aria-labelledby="preview-title">
-    <header><h2 id="preview-title"></h2><button id="close" type="button" aria-label="Close preview">Close</button></header>
+    <header>
+      <h2 id="preview-title"></h2><button id="close" type="button" aria-label="Close preview">Close</button>
+    </header>
     <img id="preview-image" alt="">
     <a id="original" class="link" target="_blank" rel="noopener">Open original image</a>
   </dialog>
   <script type="module">
-    import { groupImages, nameOf, title, typeOptions, imagesFromTree } from './gallery.js';
+    import {
+      groupImages,
+      nameOf,
+      title,
+      typeOptions,
+      imagesFromTree
+    } from './gallery.js';
     const repository = 'Patrick-ring-motive/poke-type';
     const branch = 'main';
     const $ = id => document.getElementById(id);
@@ -98,28 +334,28 @@
     }
 
     function imageCard(image) {
-        const card = document.createElement('button');
-        card.className = 'card';
-        card.type = 'button';
-        card.setAttribute('aria-label', `Preview ${image.name} as a pure ${image.type} type`);
-        const picture = document.createElement('img');
-        picture.src = image.url;
-        picture.alt = `${image.name} as a pure ${image.type} type`;
-        picture.loading = 'lazy';
-        picture.decoding = 'async';
-        const caption = document.createElement('div');
-        caption.className = 'caption';
-        const name = document.createElement('span');
-        name.className = 'name';
-        name.textContent = image.name;
-        const badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = title(image.type);
-        caption.append(name, badge);
-        card.append(picture, caption);
-        card.onclick = () => showPreview(image);
-        picture.onerror = () => card.replaceWith(missing(image.name, image.type, 'Image unavailable'));
-        return card;
+      const card = document.createElement('button');
+      card.className = 'card';
+      card.type = 'button';
+      card.setAttribute('aria-label', `Preview ${image.name} as a pure ${image.type} type`);
+      const picture = document.createElement('img');
+      picture.src = image.url;
+      picture.alt = `${image.name} as a pure ${image.type} type`;
+      picture.loading = 'lazy';
+      picture.decoding = 'async';
+      const caption = document.createElement('div');
+      caption.className = 'caption';
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = image.name;
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = title(image.type);
+      caption.append(name, badge);
+      card.append(picture, caption);
+      card.onclick = () => showPreview(image);
+      picture.onerror = () => card.replaceWith(missing(image.name, image.type, 'Image unavailable'));
+      return card;
     }
 
     function render() {
@@ -152,9 +388,9 @@
         $('gallery').append(section);
       }
       const count = matching.flatMap(family => family.stages.flat()).reduce((sum, member) => sum + member.images.length, 0);
-      $('status').textContent = matching.length
-        ? `${matching.length} family/type groups · ${count} of ${images.length} images · Showing ${matching.slice(0, visible).length} groups`
-        : images.length ? 'No matching images. Try another Pokémon or type.' : 'No images uploaded yet.';
+      $('status').textContent = matching.length ?
+        `${matching.length} family/type groups · ${count} of ${images.length} images · Showing ${matching.slice(0, visible).length} groups` :
+        images.length ? 'No matching images. Try another Pokémon or type.' : 'No images uploaded yet.';
       $('more').hidden = matching.length <= visible;
     }
 
@@ -170,9 +406,13 @@
       $('refresh').disabled = true;
       $('status').textContent = 'Loading images…';
       try {
-        const response = await fetch(`https://api.github.com/repos/${repository}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { cache: 'no-store' });
+        const response = await fetch(`https://api.github.com/repos/${repository}/git/trees/${encodeURIComponent(branch)}?recursive=1`, {
+          cache: 'no-store'
+        });
         if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
-        const { tree } = await response.json();
+        const {
+          tree
+        } = await response.json();
         images = imagesFromTree(tree);
         populateTypes();
         visible = 60;
@@ -183,12 +423,22 @@
         $('refresh').disabled = false;
       }
     }
-    $('search').oninput = $('type').onchange = () => { visible = 60; render(); };
-    $('more').onclick = () => { visible += 60; render(); };
+    $('search').oninput = $('type').onchange = () => {
+      visible = 60;
+      render();
+    };
+    $('more').onclick = () => {
+      visible += 60;
+      render();
+    };
     $('refresh').onclick = load;
     $('close').onclick = () => $('preview').close();
-    $('preview').onclick = event => { if (event.target === $('preview')) $('preview').close(); };
+    $('preview').onclick = event => {
+      if (event.target === $('preview')) $('preview').close();
+    };
     await load();
+
   </script>
 </body>
+
 </html>
