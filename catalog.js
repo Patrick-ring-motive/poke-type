@@ -2,8 +2,7 @@
 export const catalog = {
   "source": "https://pokeapi.co/",
   "generatedAt": "2026-11-28T22:20:43.328Z",
-  "pokemon": [
-    {
+  "pokemon": [{
       "number": 1,
       "speciesSlug": "bulbasaur",
       "slug": "bulbasaur",
@@ -3109,8 +3108,7 @@ export const catalog = {
       "stage": 0
     }
   ],
-  "families": [
-    {
+  "families": [{
       "root": "bulbasaur",
       "stages": [
         [
@@ -3125,8 +3123,7 @@ export const catalog = {
           "venusaur-mega"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "bulbasaur",
           "to": "ivysaur"
         },
@@ -3152,8 +3149,7 @@ export const catalog = {
           "charizard-mega-y"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "charmander",
           "to": "charmeleon"
         },
@@ -3178,8 +3174,7 @@ export const catalog = {
           "blastoise-mega"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "squirtle",
           "to": "wartortle"
         },
@@ -3203,8 +3198,7 @@ export const catalog = {
           "butterfree-gmax"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "caterpie",
           "to": "metapod"
         },
@@ -3228,8 +3222,7 @@ export const catalog = {
           "beedrill-mega"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "weedle",
           "to": "kakuna"
         },
@@ -3253,8 +3246,7 @@ export const catalog = {
           "pidgeot-mega"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "pidgey",
           "to": "pidgeotto"
         },
@@ -3277,12 +3269,10 @@ export const catalog = {
           "raticate-totem-alola"
         ]
       ],
-      "edges": [
-        {
-          "from": "rattata",
-          "to": "raticate"
-        }
-      ]
+      "edges": [{
+        "from": "rattata",
+        "to": "raticate"
+      }]
     },
     {
       "root": "spearow",
@@ -3294,12 +3284,10 @@ export const catalog = {
           "fearow"
         ]
       ],
-      "edges": [
-        {
-          "from": "spearow",
-          "to": "fearow"
-        }
-      ]
+      "edges": [{
+        "from": "spearow",
+        "to": "fearow"
+      }]
     },
     {
       "root": "ekans",
@@ -3311,12 +3299,10 @@ export const catalog = {
           "arbok"
         ]
       ],
-      "edges": [
-        {
-          "from": "ekans",
-          "to": "arbok"
-        }
-      ]
+      "edges": [{
+        "from": "ekans",
+        "to": "arbok"
+      }]
     },
     {
       "root": "pichu",
@@ -3351,8 +3337,7 @@ export const catalog = {
           "raichu-mega-y"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "pichu",
           "to": "pikachu"
         },
@@ -3374,12 +3359,10 @@ export const catalog = {
           "sandslash-alola"
         ]
       ],
-      "edges": [
-        {
-          "from": "sandshrew",
-          "to": "sandslash"
-        }
-      ]
+      "edges": [{
+        "from": "sandshrew",
+        "to": "sandslash"
+      }]
     },
     {
       "root": "nidoran-f",
@@ -3394,8 +3377,7 @@ export const catalog = {
           "nidoqueen"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "nidoran-f",
           "to": "nidorina"
         },
@@ -3418,8 +3400,7 @@ export const catalog = {
           "nidoking"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "nidoran-m",
           "to": "nidorino"
         },
@@ -3443,8 +3424,7 @@ export const catalog = {
           "clefable-mega"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "cleffa",
           "to": "clefairy"
         },
@@ -3466,12 +3446,10 @@ export const catalog = {
           "ninetales-alola"
         ]
       ],
-      "edges": [
-        {
-          "from": "vulpix",
-          "to": "ninetales"
-        }
-      ]
+      "edges": [{
+        "from": "vulpix",
+        "to": "ninetales"
+      }]
     },
     {
       "root": "igglybuff",
@@ -3486,8 +3464,7 @@ export const catalog = {
           "wigglytuff"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "igglybuff",
           "to": "jigglypuff"
         },
@@ -3510,8 +3487,7 @@ export const catalog = {
           "crobat"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "zubat",
           "to": "golbat"
         },
@@ -3535,8 +3511,7 @@ export const catalog = {
           "bellossom"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "oddish",
           "to": "gloom"
         },
@@ -3560,12 +3535,10 @@ export const catalog = {
           "parasect"
         ]
       ],
-      "edges": [
-        {
-          "from": "paras",
-          "to": "parasect"
-        }
-      ]
+      "edges": [{
+        "from": "paras",
+        "to": "parasect"
+      }]
     },
     {
       "root": "venonat",
@@ -3577,12 +3550,10 @@ export const catalog = {
           "venomoth"
         ]
       ],
-      "edges": [
-        {
-          "from": "venonat",
-          "to": "venomoth"
-        }
-      ]
+      "edges": [{
+        "from": "venonat",
+        "to": "venomoth"
+      }]
     },
     {
       "root": "diglett",
@@ -3596,12 +3567,10 @@ export const catalog = {
           "dugtrio-alola"
         ]
       ],
-      "edges": [
-        {
-          "from": "diglett",
-          "to": "dugtrio"
-        }
-      ]
+      "edges": [{
+        "from": "diglett",
+        "to": "dugtrio"
+      }]
     },
     {
       "root": "meowth",
@@ -3618,8 +3587,7 @@ export const catalog = {
           "perrserker"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "meowth",
           "to": "persian"
         },
@@ -3639,12 +3607,10 @@ export const catalog = {
           "golduck"
         ]
       ],
-      "edges": [
-        {
-          "from": "psyduck",
-          "to": "golduck"
-        }
-      ]
+      "edges": [{
+        "from": "psyduck",
+        "to": "golduck"
+      }]
     },
     {
       "root": "mankey",
@@ -3659,8 +3625,7 @@ export const catalog = {
           "annihilape"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "mankey",
           "to": "primeape"
         },
@@ -3682,12 +3647,10 @@ export const catalog = {
           "arcanine-hisui"
         ]
       ],
-      "edges": [
-        {
-          "from": "growlithe",
-          "to": "arcanine"
-        }
-      ]
+      "edges": [{
+        "from": "growlithe",
+        "to": "arcanine"
+      }]
     },
     {
       "root": "poliwag",
@@ -3703,8 +3666,7 @@ export const catalog = {
           "politoed"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "poliwag",
           "to": "poliwhirl"
         },
@@ -3732,8 +3694,7 @@ export const catalog = {
           "alakazam-mega"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "abra",
           "to": "kadabra"
         },
@@ -3757,8 +3718,7 @@ export const catalog = {
           "machamp-gmax"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "machop",
           "to": "machoke"
         },
@@ -3782,8 +3742,7 @@ export const catalog = {
           "victreebel-mega"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "bellsprout",
           "to": "weepinbell"
         },
@@ -3803,12 +3762,10 @@ export const catalog = {
           "tentacruel"
         ]
       ],
-      "edges": [
-        {
-          "from": "tentacool",
-          "to": "tentacruel"
-        }
-      ]
+      "edges": [{
+        "from": "tentacool",
+        "to": "tentacruel"
+      }]
     },
     {
       "root": "geodude",
@@ -3826,8 +3783,7 @@ export const catalog = {
           "golem-alola"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "geodude",
           "to": "graveler"
         },
@@ -3849,12 +3805,10 @@ export const catalog = {
           "rapidash-galar"
         ]
       ],
-      "edges": [
-        {
-          "from": "ponyta",
-          "to": "rapidash"
-        }
-      ]
+      "edges": [{
+        "from": "ponyta",
+        "to": "rapidash"
+      }]
     },
     {
       "root": "slowpoke",
@@ -3871,8 +3825,7 @@ export const catalog = {
           "slowking-galar"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "slowpoke",
           "to": "slowbro"
         },
@@ -3895,8 +3848,7 @@ export const catalog = {
           "magnezone"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "magnemite",
           "to": "magneton"
         },
@@ -3917,12 +3869,10 @@ export const catalog = {
           "sirfetchd"
         ]
       ],
-      "edges": [
-        {
-          "from": "farfetchd",
-          "to": "sirfetchd"
-        }
-      ]
+      "edges": [{
+        "from": "farfetchd",
+        "to": "sirfetchd"
+      }]
     },
     {
       "root": "doduo",
@@ -3934,12 +3884,10 @@ export const catalog = {
           "dodrio"
         ]
       ],
-      "edges": [
-        {
-          "from": "doduo",
-          "to": "dodrio"
-        }
-      ]
+      "edges": [{
+        "from": "doduo",
+        "to": "dodrio"
+      }]
     },
     {
       "root": "seel",
@@ -3951,12 +3899,10 @@ export const catalog = {
           "dewgong"
         ]
       ],
-      "edges": [
-        {
-          "from": "seel",
-          "to": "dewgong"
-        }
-      ]
+      "edges": [{
+        "from": "seel",
+        "to": "dewgong"
+      }]
     },
     {
       "root": "grimer",
@@ -3970,12 +3916,10 @@ export const catalog = {
           "muk-alola"
         ]
       ],
-      "edges": [
-        {
-          "from": "grimer",
-          "to": "muk"
-        }
-      ]
+      "edges": [{
+        "from": "grimer",
+        "to": "muk"
+      }]
     },
     {
       "root": "shellder",
@@ -3987,12 +3931,10 @@ export const catalog = {
           "cloyster"
         ]
       ],
-      "edges": [
-        {
-          "from": "shellder",
-          "to": "cloyster"
-        }
-      ]
+      "edges": [{
+        "from": "shellder",
+        "to": "cloyster"
+      }]
     },
     {
       "root": "gastly",
@@ -4009,8 +3951,7 @@ export const catalog = {
           "gengar-mega"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "gastly",
           "to": "haunter"
         },
@@ -4031,12 +3972,10 @@ export const catalog = {
           "steelix-mega"
         ]
       ],
-      "edges": [
-        {
-          "from": "onix",
-          "to": "steelix"
-        }
-      ]
+      "edges": [{
+        "from": "onix",
+        "to": "steelix"
+      }]
     },
     {
       "root": "drowzee",
@@ -4048,12 +3987,10 @@ export const catalog = {
           "hypno"
         ]
       ],
-      "edges": [
-        {
-          "from": "drowzee",
-          "to": "hypno"
-        }
-      ]
+      "edges": [{
+        "from": "drowzee",
+        "to": "hypno"
+      }]
     },
     {
       "root": "krabby",
@@ -4066,12 +4003,10 @@ export const catalog = {
           "kingler-gmax"
         ]
       ],
-      "edges": [
-        {
-          "from": "krabby",
-          "to": "kingler"
-        }
-      ]
+      "edges": [{
+        "from": "krabby",
+        "to": "kingler"
+      }]
     },
     {
       "root": "voltorb",
@@ -4085,12 +4020,10 @@ export const catalog = {
           "electrode-hisui"
         ]
       ],
-      "edges": [
-        {
-          "from": "voltorb",
-          "to": "electrode"
-        }
-      ]
+      "edges": [{
+        "from": "voltorb",
+        "to": "electrode"
+      }]
     },
     {
       "root": "exeggcute",
@@ -4103,12 +4036,10 @@ export const catalog = {
           "exeggutor-alola"
         ]
       ],
-      "edges": [
-        {
-          "from": "exeggcute",
-          "to": "exeggutor"
-        }
-      ]
+      "edges": [{
+        "from": "exeggcute",
+        "to": "exeggutor"
+      }]
     },
     {
       "root": "cubone",
@@ -4122,12 +4053,10 @@ export const catalog = {
           "marowak-totem"
         ]
       ],
-      "edges": [
-        {
-          "from": "cubone",
-          "to": "marowak"
-        }
-      ]
+      "edges": [{
+        "from": "cubone",
+        "to": "marowak"
+      }]
     },
     {
       "root": "tyrogue",
@@ -4141,8 +4070,7 @@ export const catalog = {
           "hitmontop"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "tyrogue",
           "to": "hitmonlee"
         },
@@ -4166,12 +4094,10 @@ export const catalog = {
           "lickilicky"
         ]
       ],
-      "edges": [
-        {
-          "from": "lickitung",
-          "to": "lickilicky"
-        }
-      ]
+      "edges": [{
+        "from": "lickitung",
+        "to": "lickilicky"
+      }]
     },
     {
       "root": "koffing",
@@ -4184,12 +4110,10 @@ export const catalog = {
           "weezing-galar"
         ]
       ],
-      "edges": [
-        {
-          "from": "koffing",
-          "to": "weezing"
-        }
-      ]
+      "edges": [{
+        "from": "koffing",
+        "to": "weezing"
+      }]
     },
     {
       "root": "rhyhorn",
@@ -4204,8 +4128,7 @@ export const catalog = {
           "rhyperior"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "rhyhorn",
           "to": "rhydon"
         },
@@ -4228,8 +4151,7 @@ export const catalog = {
           "blissey"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "happiny",
           "to": "chansey"
         },
@@ -4249,12 +4171,10 @@ export const catalog = {
           "tangrowth"
         ]
       ],
-      "edges": [
-        {
-          "from": "tangela",
-          "to": "tangrowth"
-        }
-      ]
+      "edges": [{
+        "from": "tangela",
+        "to": "tangrowth"
+      }]
     },
     {
       "root": "kangaskhan",
@@ -4279,8 +4199,7 @@ export const catalog = {
           "kingdra"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "horsea",
           "to": "seadra"
         },
@@ -4300,12 +4219,10 @@ export const catalog = {
           "seaking"
         ]
       ],
-      "edges": [
-        {
-          "from": "goldeen",
-          "to": "seaking"
-        }
-      ]
+      "edges": [{
+        "from": "goldeen",
+        "to": "seaking"
+      }]
     },
     {
       "root": "staryu",
@@ -4318,12 +4235,10 @@ export const catalog = {
           "starmie-mega"
         ]
       ],
-      "edges": [
-        {
-          "from": "staryu",
-          "to": "starmie"
-        }
-      ]
+      "edges": [{
+        "from": "staryu",
+        "to": "starmie"
+      }]
     },
     {
       "root": "mime-jr",
@@ -4339,8 +4254,7 @@ export const catalog = {
           "mr-rime"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "mime-jr",
           "to": "mr-mime"
         },
@@ -4362,8 +4276,7 @@ export const catalog = {
           "kleavor"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "scyther",
           "to": "scizor"
         },
@@ -4383,12 +4296,10 @@ export const catalog = {
           "jynx"
         ]
       ],
-      "edges": [
-        {
-          "from": "smoochum",
-          "to": "jynx"
-        }
-      ]
+      "edges": [{
+        "from": "smoochum",
+        "to": "jynx"
+      }]
     },
     {
       "root": "elekid",
@@ -4403,8 +4314,7 @@ export const catalog = {
           "electivire"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "elekid",
           "to": "electabuzz"
         },
@@ -4427,8 +4337,7 @@ export const catalog = {
           "magmortar"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "magby",
           "to": "magmar"
         },
@@ -4471,12 +4380,10 @@ export const catalog = {
           "gyarados-mega"
         ]
       ],
-      "edges": [
-        {
-          "from": "magikarp",
-          "to": "gyarados"
-        }
-      ]
+      "edges": [{
+        "from": "magikarp",
+        "to": "gyarados"
+      }]
     },
     {
       "root": "lapras",
@@ -4516,8 +4423,7 @@ export const catalog = {
           "sylveon"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "eevee",
           "to": "vaporeon"
         },
@@ -4564,8 +4470,7 @@ export const catalog = {
           "porygon-z"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "porygon",
           "to": "porygon2"
         },
@@ -4585,12 +4490,10 @@ export const catalog = {
           "omastar"
         ]
       ],
-      "edges": [
-        {
-          "from": "omanyte",
-          "to": "omastar"
-        }
-      ]
+      "edges": [{
+        "from": "omanyte",
+        "to": "omastar"
+      }]
     },
     {
       "root": "kabuto",
@@ -4602,12 +4505,10 @@ export const catalog = {
           "kabutops"
         ]
       ],
-      "edges": [
-        {
-          "from": "kabuto",
-          "to": "kabutops"
-        }
-      ]
+      "edges": [{
+        "from": "kabuto",
+        "to": "kabutops"
+      }]
     },
     {
       "root": "aerodactyl",
@@ -4630,12 +4531,10 @@ export const catalog = {
           "snorlax-gmax"
         ]
       ],
-      "edges": [
-        {
-          "from": "munchlax",
-          "to": "snorlax"
-        }
-      ]
+      "edges": [{
+        "from": "munchlax",
+        "to": "snorlax"
+      }]
     },
     {
       "root": "articuno",
@@ -4681,8 +4580,7 @@ export const catalog = {
           "dragonite-mega"
         ]
       ],
-      "edges": [
-        {
+      "edges": [{
           "from": "dratini",
           "to": "dragonair"
         },
